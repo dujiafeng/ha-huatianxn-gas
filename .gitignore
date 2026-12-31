@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Home Assistant / local secrets
+.env
+*.log
+.secrets.yaml
+
+# WorkBuddy workspace data
+.workbuddy/
+
+# Editors
+.idea/
+.vscode/
+.DS_Store

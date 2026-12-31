@@ -1,0 +1,6 @@
+{
+  "name": "华天新能燃气费统计",
+  "render_readme": true,
+  "homeassistant": "2024.6.0",
+  "zip_release": false
+}

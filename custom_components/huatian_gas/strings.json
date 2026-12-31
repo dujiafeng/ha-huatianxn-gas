@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "华天新能燃气费统计",
+        "description": "选择认证方式：账号密码登录，或导入浏览器会话 token。",
+        "menu_options": {
+          "password": "账号密码登录",
+          "token": "导入浏览器 Token"
+        }
+      },
+      "password": {
+        "title": "账号密码登录",
+        "description": "使用微网厅登录手机号与密码，插件将自动完成 RSA/AES 加密握手并列出已绑定户号。",
+        "data": {
+          "mobile": "登录手机号",
+          "password": "登录密码",
+          "base_url": "微网厅地址",
+          "scan_interval": "刷新间隔（分钟）"
+        }
+      },
+      "account": {
+        "title": "选择燃气户号",
+        "description": "请选择要接入的燃气户号。",
+        "data": {
+          "cons_no": "户号"
+        }
+      },
+      "token": {
+        "title": "导入浏览器 Token",
+        "description": "在浏览器打开微网厅并登录后，从开发者工具请求头中复制 token；可在控制台 localStorage 中查看 wt_token。",
+        "data": {
+          "token": "token（会话令牌）",
+          "cons_no": "户号（consNo）",
+          "secret": "secret（可选，headerSecret）",
+          "busy_token": "busyToken（可选）",
+          "cookie": "Cookie（可选）",
+          "private_key": "RSA 私钥 PEM（可选）",
+          "base_url": "微网厅地址",
+          "scan_interval": "刷新间隔（分钟）"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "认证失败，请检查账号密码或 token 是否有效",
+      "cannot_connect": "无法连接华天新能微网厅，请检查网络或接口状态",
+      "no_accounts": "登录成功但未找到已绑定的燃气户号",
+      "invalid_account": "无效户号"
+    },
+    "abort": {
+      "already_configured": "该户号已配置"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "刷新设置",
+        "data": {
+          "scan_interval": "刷新间隔（分钟）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": { "name": "账户余额" },
+      "pres_balance": { "name": "预存余额" },
+      "owe": { "name": "欠费金额" },
+      "period_fee": { "name": "本期燃气费" },
+      "period_usage": { "name": "本期用气量" },
+      "previous_period_usage": { "name": "上期用气量" },
+      "usage_mom_change": { "name": "用气量环比变化" },
+      "last_reading": { "name": "最近抄表读数" },
+      "previous_reading": { "name": "上期抄表读数" },
+      "paid_amount": { "name": "最近缴费金额" },
+      "previous_period_fee": { "name": "上期燃气费" },
+      "bill_gas_fee": { "name": "本期气费" },
+      "bill_penalty_fee": { "name": "本期滞纳金" },
+      "unpaid_periods": { "name": "欠费账期数" },
+      "unpaid_usage_total": { "name": "欠费账期用气总量" },
+      "unpaid_fee_total": { "name": "欠费账期费用合计" },
+      "history_count": { "name": "缴费记录数" },
+      "usage_12m_total": { "name": "近12月用气总量" },
+      "usage_12m_average": { "name": "近12月月均用气量" },
+      "usage_12m_max": { "name": "近12月最高月用气量" },
+      "usage_12m_min": { "name": "近12月最低月用气量" },
+      "usage_12m_count": { "name": "用气历史月数" },
+      "paid_12m_total": { "name": "近12月缴费总额" },
+      "paid_12m_average": { "name": "近12月平均缴费金额" },
+      "paid_12m_count": { "name": "缴费记录统计数" },
+      "user_name": { "name": "户名" },
+      "address": { "name": "用气地址" },
+      "period_month": { "name": "当前账期" },
+      "previous_period_month": { "name": "上期账期" },
+      "last_read_date": { "name": "最近抄表日期" },
+      "latest_meter_id": { "name": "燃气表编号" },
+      "last_payment_date": { "name": "最近缴费日期" },
+      "last_payment_period": { "name": "最近缴费账期" },
+      "usage_history": { "name": "用气历史" },
+      "payment_history": { "name": "缴费历史" },
+      "debug": { "name": "字段匹配调试" }
+    }
+  }
+}

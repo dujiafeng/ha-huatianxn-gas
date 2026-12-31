@@ -1,0 +1,54 @@
+# 方案 A：三卡并排（本月用气量 / 本期燃气费 / 账户余额）
+# 将 entity 中的占位 entity_id 替换为「开发者工具 → 实体」中 huatian_gas 的实际实体。
+type: horizontal-stack
+cards:
+  - type: statistic
+    entity: sensor.huatian_gas_<户号>_period_usage
+    name: 本期用气量
+    icon: mdi:fire
+  - type: statistic
+    entity: sensor.huatian_gas_<户号>_period_fee
+    name: 本期燃气费
+    icon: mdi:currency-cny
+  - type: statistic
+    entity: sensor.huatian_gas_<户号>_balance
+    name: 账户余额
+    icon: mdi:wallet
+
+# ---------------------------------------------------------------------------
+# 方案 B：仪表盘 + 明细（取消注释即可使用）
+# ---------------------------------------------------------------------------
+# type: vertical-stack
+# cards:
+#   - type: gauge
+#     entity: sensor.huatian_gas_<户号>_balance
+#     name: 账户余额
+#     min: 0
+#     max: 500
+#     needle: true
+#   - type: entities
+#     title: 燃气账单明细
+#     entities:
+#       - entity: sensor.huatian_gas_<户号>_period_usage
+#       - entity: sensor.huatian_gas_<户号>_last_reading
+#       - entity: sensor.huatian_gas_<户号>_period_fee
+#       - entity: sensor.huatian_gas_<户号>_owe
+#       - entity: sensor.huatian_gas_<户号>_usage_12m_average
+#       - entity: sensor.huatian_gas_<户号>_last_payment_date
+#       - entity: sensor.huatian_gas_<户号>_debug
+
+# ---------------------------------------------------------------------------
+# 方案 C：统计曲线（需先在「设置 → 设备与服务 → 实体」中为对应实体启用统计信息）
+# ---------------------------------------------------------------------------
+# type: history-graph
+# title: 用气量趋势
+# hours_to_show: 720
+# entities:
+#   - entity: sensor.huatian_gas_<户号>_period_usage
+
+# 可选：在 configuration.yaml 中启用长期统计
+# recorder:
+#   include:
+#     entities:
+#       - sensor.huatian_gas_<户号>_period_usage
+#       - sensor.huatian_gas_<户号>_balance

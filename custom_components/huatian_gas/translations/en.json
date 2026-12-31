@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Huatian New Energy Gas",
+        "description": "Choose an authentication method: mobile + password, or import a browser session token.",
+        "menu_options": {
+          "password": "Mobile & password",
+          "token": "Import browser token"
+        }
+      },
+      "password": {
+        "title": "Mobile & password",
+        "description": "Log in with your 微网厅 mobile number and password; the integration performs the RSA/AES handshake and lists bound gas accounts.",
+        "data": {
+          "mobile": "Mobile number",
+          "password": "Password",
+          "base_url": "Portal base URL",
+          "scan_interval": "Scan interval (minutes)"
+        }
+      },
+      "account": {
+        "title": "Select gas account",
+        "description": "Choose the gas account to monitor.",
+        "data": {
+          "cons_no": "Account number"
+        }
+      },
+      "token": {
+        "title": "Import browser token",
+        "description": "Sign in to the portal in your browser, then copy the token request header (also stored as wt_token in localStorage).",
+        "data": {
+          "token": "Session token",
+          "cons_no": "Account number (consNo)",
+          "secret": "headerSecret (optional)",
+          "busy_token": "busyToken (optional)",
+          "cookie": "Cookie (optional)",
+          "private_key": "RSA private key PEM (optional)",
+          "base_url": "Portal base URL",
+          "scan_interval": "Scan interval (minutes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Authentication failed; check credentials or token validity",
+      "cannot_connect": "Cannot reach the Huatian New Energy portal",
+      "no_accounts": "Login succeeded but no bound gas accounts were found",
+      "invalid_account": "Invalid account number"
+    },
+    "abort": {
+      "already_configured": "This account is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling settings",
+        "data": {
+          "scan_interval": "Scan interval (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": { "name": "Account balance" },
+      "pres_balance": { "name": "Prepaid balance" },
+      "owe": { "name": "Amount owed" },
+      "period_fee": { "name": "Current period gas fee" },
+      "period_usage": { "name": "Current period gas usage" },
+      "previous_period_usage": { "name": "Previous period gas usage" },
+      "usage_mom_change": { "name": "Gas usage MoM change" },
+      "last_reading": { "name": "Latest meter reading" },
+      "previous_reading": { "name": "Previous meter reading" },
+      "paid_amount": { "name": "Latest payment amount" },
+      "previous_period_fee": { "name": "Previous period gas fee" },
+      "bill_gas_fee": { "name": "Gas charge on bill" },
+      "bill_penalty_fee": { "name": "Late fee on bill" },
+      "unpaid_periods": { "name": "Unpaid periods" },
+      "unpaid_usage_total": { "name": "Total gas usage of unpaid periods" },
+      "unpaid_fee_total": { "name": "Total fee of unpaid periods" },
+      "history_count": { "name": "Payment record count" },
+      "usage_12m_total": { "name": "12-month total gas usage" },
+      "usage_12m_average": { "name": "12-month average monthly gas usage" },
+      "usage_12m_max": { "name": "12-month maximum monthly gas usage" },
+      "usage_12m_min": { "name": "12-month minimum monthly gas usage" },
+      "usage_12m_count": { "name": "Months of usage history" },
+      "paid_12m_total": { "name": "12-month total payments" },
+      "paid_12m_average": { "name": "12-month average payment" },
+      "paid_12m_count": { "name": "Payment records counted" },
+      "user_name": { "name": "Account holder" },
+      "address": { "name": "Gas address" },
+      "period_month": { "name": "Current billing month" },
+      "previous_period_month": { "name": "Previous billing month" },
+      "last_read_date": { "name": "Latest meter read date" },
+      "latest_meter_id": { "name": "Gas meter ID" },
+      "last_payment_date": { "name": "Latest payment date" },
+      "last_payment_period": { "name": "Latest payment billing month" },
+      "usage_history": { "name": "Gas usage history" },
+      "payment_history": { "name": "Payment history" },
+      "debug": { "name": "Field mapping debug" }
+    }
+  }
+}
