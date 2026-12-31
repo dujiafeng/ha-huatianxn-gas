@@ -1,10 +1,10 @@
 {
   "domain": "huatian_gas",
   "name": "华天新能燃气费统计 (Huatian Gas)",
-  "codeowners": [],
+  "codeowners": ["@dujiafeng"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/dujiafeng/ha-mj-water",
+  "documentation": "https://github.com/dujiafeng/ha-huatianxn-gas",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "requirements": ["cryptography>=41.0.0"],
